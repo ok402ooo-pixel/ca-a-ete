@@ -1,0 +1,239 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200..900&display=swap');
+
+
+/* =========================
+   Ca-a-été
+   Main Page
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+
+/* =========================
+   Main Mark
+========================= */
+
+.ca-title {
+    position: fixed;
+    top: 30px;
+    left: 35px;
+
+    height: 70px;
+    width: auto;
+
+    display: block;
+    z-index: 100;
+}
+
+.ca-title img {
+    display: block;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+
+
+/* =========================
+   Archive Menu
+========================= */
+
+.archive-menu {
+    position: fixed;
+
+    top: 110px;
+    left: 30px;
+
+    width: 570px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 100;
+
+    color: #7196ab;
+
+    font-family: "Noto Serif KR", serif;
+    font-size: 19px;
+    font-weight: 200;
+    line-height: 1.8;
+}
+
+
+/* Parent Menu */
+
+.menu-parent {
+    width: 270px;
+
+    text-align: right;
+
+    margin-top: 10px;
+    margin-bottom: 2px;
+
+    font-weight: 200;
+}
+
+.menu-parent span {
+    display: inline-block;
+
+    font-style: normal;
+    font-weight: 200;
+
+    border-bottom: none;
+    white-space: nowrap;
+}
+
+
+/* Child Menu */
+
+.menu-child {
+    display: grid;
+
+    grid-template-columns: 270px 270px;
+    column-gap: 30px;
+
+    width: 570px;
+
+    line-height: 1.8;
+    font-weight: 200;
+}
+
+
+/* Left Menu */
+
+.menu-left {
+    display: block;
+
+    width: 100%;
+    text-align: right;
+
+    font-family: "Noto Serif KR", serif;
+    font-style: italic;
+    font-weight: 200;
+
+    white-space: nowrap;
+
+    transform: skewX(-25deg);
+    transform-origin: center center;
+}
+
+
+/* Right Mirror Menu */
+
+.menu-right {
+    display: block;
+
+    width: max-content;
+    justify-self: start;
+
+    text-align: left;
+
+    font-family: "Noto Serif KR", serif;
+    font-style: italic;
+    font-weight: 200;
+
+    white-space: nowrap;
+
+    /* 거울 반전 + 왼쪽 메뉴와 균형을 맞춘 기울기 */
+    transform: scaleX(-1) skewX(44deg);
+    transform-origin: center center;
+}
+
+/* =========================
+   Mirror Menu Interaction
+========================= */
+
+/* 오른쪽 거울 메뉴: 기본 투명도 */
+.menu-right {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+/* 바로 앞의 왼쪽 메뉴에 마우스를 올리면 */
+.menu-left:hover + .menu-right {
+    opacity: 1;
+}
+/* =========================
+   Central Image Stack
+========================= */
+
+.image-stack {
+    position: relative;
+
+    width: 43%;
+    margin-left: auto;
+    margin-right: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* Individual Images */
+
+.image-stack img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    opacity: 0.5;
+    will-change: transform;
+}
+
+
+/* Overlapping */
+
+.image-stack img + img {
+    margin-top: -45%;
+}
+
+
+/* 0-1과 0-5 사이의 개별 겹침 */
+
+.image-stack img:nth-child(2) {
+    margin-top: -100%;
+}
+
+/* =========================
+   Right Image Menu
+========================= */
+
+..right-image-menu {
+    position: absolute;
+    top: 15%;
+    right: 8.5%;
+    width: 175px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+
+    height: auto;
+    overflow: visible;
+    z-index: 50;
+
+    transform: none;
+}
+
+.right-image-menu img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
