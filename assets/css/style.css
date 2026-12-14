@@ -149,6 +149,15 @@ body {
     transform-origin: center center;
 }
 
+/* family room 기울기 해제 */
+.menu-upright .menu-left {
+    transform: none !important;
+}
+
+.menu-upright .menu-right {
+    transform: scaleX(-1) !important;
+}
+
 /* =========================
    Mirror Menu Interaction
 ========================= */
@@ -208,32 +217,68 @@ body {
     margin-top: -100%;
 }
 
+
+/
+
 /* =========================
    Right Image Menu
 ========================= */
 
-..right-image-menu {
-    position: absolute;
-    top: 15%;
-    right: 8.5%;
-    width: 175px;
+.right-image-menu {
+    position: relative;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 35px;
+    gap: 0;
 
-    height: auto;
-    overflow: visible;
-    z-index: 50;
-
-    transform: none;
+    z-index: 1;
 }
 
-.right-image-menu img {
+.right-image-menu > img {
     display: block;
     width: 100%;
     height: auto;
     object-fit: contain;
     flex-shrink: 0;
+}
+
+
+/* =========================
+   Central Image Stack
+========================= */
+
+.image-stack {
+    position: relative;
+    width: 43%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -35vw;
+
+    left: -6.9vw; /* 중앙 이미지 스택을 왼쪽으로 이동 */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    z-index: 2;
+}
+
+.image-stack img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+/* Archive Menu Link Reset */
+.archive-menu a.menu-left,
+.archive-menu a.menu-left:link,
+.archive-menu a.menu-left:visited,
+.archive-menu a.menu-left:hover,
+.archive-menu a.menu-left:active {
+    color: #7196ab;
+    text-decoration: none;
 }
